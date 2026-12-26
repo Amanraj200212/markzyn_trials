@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === Markzyn Brand Colors (sampled from Figma PNGs) === */
+  --color-mz-black: #000000;
+  --color-mz-plum: #140824;
+  --color-mz-plum-card: #17052c;
+  --color-mz-plum-surface: #201030;
+  --color-mz-plum-soft: #22102f;
+  --color-mz-purple: #8844d8;
+  --color-mz-purple-bright: #9c5cec;
+  --color-mz-purple-hover: #7a37c9;
+  --color-mz-purple-deep: #5b2b8e;
+  --color-mz-cream: #f2f0e9;
+  --color-mz-lavender: #e8dff4;
+  --color-mz-lavender-soft: #f1ebf8;
+  --color-mz-muted: #9b95a3;
+  --color-mz-muted-dim: #736e7a;
+  --color-mz-muted-light: #524c59;
+  --color-mz-watermark: #181818;
+
+  /* === Typography === */
+  --font-display: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Elms Sans Variable", "Elms Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --mz-border-dark: rgba(255, 255, 255, 0.12);
+  --mz-border-plum: rgba(255, 255, 255, 0.14);
+  --mz-border-light: rgba(20, 8, 36, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display headline utility matching Figma ultra-tight geometric grotesque */
+.mz-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.mz-display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.mz-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Subtle hairline utilities */
+.mz-rule-dark {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mz-rule-plum {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.mz-rule-light {
+  border-color: rgba(20, 8, 36, 0.14);
+}
+
+/* Equalizer animation for AI Voice Agent preview card */
+@keyframes mz-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.72);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+.mz-eq-bar {
+  transform-origin: center;
+  animation: mz-eq-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz-eq-bar {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus-visible polish for accessibility */
+:focus-visible {
+  outline: 2px solid #9c5cec;
+  outline-offset: 3px;
+}
+
+/* Reserved image placeholder subtle diagonal pattern */
+.mz-slot-pattern-dark {
+  background-color: #0e0a16;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(136, 68, 216, 0.06) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(136, 68, 216, 0.06) 50%,
+      rgba(136, 68, 216, 0.06) 75%,
+      transparent 75%,
+      transparent
+    );
+  background-size: 28px 28px;
+}
+
+.mz-slot-pattern-light {
+  background-color: #e6e2da;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(20, 8, 36, 0.04) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(20, 8, 36, 0.04) 50%,
+      rgba(20, 8, 36, 0.04) 75%,
+      transparent 75%,
+      transparent
+    );
+  background-size: 28px 28px;
+}
+
+/* Smooth fade-in for panel swaps */
+@keyframes mz-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mz-panel-in {
+  animation: mz-panel-in 0.28s ease-out both;
+}
+
+/* === Button curved circular hover sweep starting from exact cursor position === */
+/* Live pointer animations are driven directly by Web Animations API in SweepButton
+   so every hover (including the very first and repeat hovers) strictly starts at
+   circle(0% at cursorX cursorY) with zero transition drift from prior positions. */
+.mz-sweep-overlay {
+  clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
+  will-change: clip-path;
+}
+
+.mz-sweep-btn:focus-visible .mz-sweep-overlay {
+  /* 155% guarantees full edge-to-edge coverage on wide pills from any entry corner */
+  clip-path: circle(155% at var(--mx, 50%) var(--my, 50%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz-sweep-btn[data-hovered="true"] .mz-sweep-overlay {
+    clip-path: circle(155% at var(--mx, 50%) var(--my, 50%));
+  }
+}
+
+/* === Laptop screen white-flash reveal (`work gif animation.gif` f9–f15) === */
+@keyframes mz-screen-flash {
+  0% {
+    opacity: 0.96;
+  }
+  38% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.mz-screen-flash {
+  animation: mz-screen-flash 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* === Orbit rotation for Product Name Planner (counter-clockwise, upright chips) === */
+@keyframes mz-orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes mz-orbit-upright {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mz-orbit-ring {
+  animation: mz-orbit-ccw 16s linear infinite;
+}
+
+.mz-orbit-ring-cw {
+  animation: mz-orbit-upright 22s linear infinite;
+}
+
+.mz-orbit-ring-ccw-slow {
+  animation: mz-orbit-ccw 28s linear infinite;
+}
+
+.mz-orbit-label {
+  animation: mz-orbit-upright 16s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.mz-orbit-container:hover .mz-orbit-ring,
+.mz-orbit-container:hover .mz-orbit-ring-cw,
+.mz-orbit-container:hover .mz-orbit-ring-ccw-slow,
+.mz-orbit-container:hover .mz-orbit-label {
+  animation-play-state: paused;
+}
+
+/* === Rotating glowing border pill (`← All Work` on Case Studies) === */
+@keyframes mz-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mz-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(136, 68, 216, 0.28), 0 0 26px rgba(156, 92, 236, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(156, 92, 236, 0.52), 0 0 36px rgba(136, 68, 216, 0.26);
+  }
+}
+
+.mz-glow-pill {
+  animation: mz-glow-pulse 2.8s ease-in-out infinite;
+}
+
+.mz-glow-beam {
+  animation: mz-border-spin 3.2s linear infinite;
+}
+
+/* === Orbital MZ Capability Hub animations (/about hero) === */
+@keyframes mz-hub-halo {
+  0%, 100% {
+    box-shadow: 0 0 36px rgba(136, 68, 216, 0.38), 0 0 70px rgba(156, 92, 236, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 54px rgba(156, 92, 236, 0.68), 0 0 96px rgba(136, 68, 216, 0.28);
+  }
+}
+
+@keyframes mz-node-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes mz-spoke-pulse {
+  0% {
+    stroke-dashoffset: 142;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.mz-hub-halo {
+  animation: mz-hub-halo 3.8s ease-in-out infinite;
+}
+
+.mz-node-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mz-node-ripple 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mz-spoke-pulse {
+  animation: mz-spoke-pulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mz-orbit-spin-slow {
+  transform-origin: 200px 200px;
+  animation: mz-border-spin 36s linear infinite;
+}
+
+.mz-orbit-spin-mid-ccw {
+  transform-origin: 200px 200px;
+  animation: mz-orbit-ccw 18s linear infinite;
+}
+
+.mz-orbit-spin-sat {
+  transform-origin: 200px 200px;
+  animation: mz-border-spin 16s linear infinite;
+}
+
+/* Pre-paint black cover active from 0ms on first session load (zero hero flash) */
+html[data-mz-intro-pending="true"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background-color: #000000;
+  pointer-events: none;
+}
+
+/* === Production Opening Intro (Logo + Progress bar -> center circle aperture reveal) === */
+@keyframes mz-intro-logo-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mz-intro-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes mz-hybrid-content-exit {
+  0%, 66% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 0;
+    transform: translateY(0) scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.94);
+  }
+}
+
+@keyframes mz-hybrid-aperture-open {
+  0%, 66% {
+    width: 0px;
+    height: 0px;
+  }
+  100% {
+    width: 155vmax;
+    height: 155vmax;
+  }
+}
+
+.mz-intro-logo-in {
+  animation: mz-intro-logo-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mz-intro-bar {
+  transform-origin: left;
+  animation: mz-intro-bar 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.mz-hybrid-logo-phase {
+  animation: mz-hybrid-content-exit 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mz-hybrid-aperture {
+  /* Starts solid #000000 (0px cutout + huge 100vmax outer shadow), then punches
+     open a razor-crisp circular hole straight from the exact center — NO ring */
+  width: 0px;
+  height: 0px;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 100vmax #000000;
+  animation: mz-hybrid-aperture-open 2.05s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz-panel-in,
+  .mz-screen-flash,
+  .mz-orbit-ring,
+  .mz-orbit-ring-cw,
+  .mz-orbit-ring-ccw-slow,
+  .mz-orbit-label,
+  .mz-glow-pill,
+  .mz-glow-beam,
+  .mz-hub-halo,
+  .mz-node-ripple,
+  .mz-spoke-pulse,
+  .mz-orbit-spin-slow,
+  .mz-orbit-spin-mid-ccw,
+  .mz-orbit-spin-sat,
+  .mz-intro-logo-in,
+  .mz-intro-bar,
+  .mz-hybrid-logo-phase,
+  .mz-hybrid-aperture {
+    animation: none;
+  }
+  .mz-screen-flash {
+    opacity: 0;
+  }
+  .mz-sweep-overlay {
+    transition: none;
+  }
+}
